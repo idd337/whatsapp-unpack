@@ -149,7 +149,7 @@ def main():
     ╔═════════════════════════════════╗
     ║ WhatsApp Unreach Tool           ║
     ║================================═║
-    ║ Made by Connexus Security       ║
+    ║ Made by CŒDĒX TECH              ║
     ╚═════════════════════════════════╝
     """)
     
@@ -171,6 +171,9 @@ def main():
     
     report_path = 'WhatsApp_Unhack_Report.json'
     with open(report_path, 'w') as f:
+number  = input("📲 Enter the hacked WhatsApp number to restore: ")
+
+
         json.dump(report, f, indent=2)
     
     print(f"\n[*] Analysis complete. Results saved to {report_path}")
