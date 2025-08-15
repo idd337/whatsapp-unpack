@@ -147,36 +147,33 @@ def generate_report(scan_results: AnalysisResult) -> Dict:
 def main():
     print("""
     ╔═════════════════════════════════╗
-    ║ WhatsApp Unreach Tool           ║
+    ║ WhatsApp Unhack Tool            ║
     ║================================═║
     ║ Made by CŒDĒX TECH              ║
     ╚═════════════════════════════════╝
     """)
-    
+
     scanner = WhatsAppUninstaller()
     scan_type = ScannerType.FULL_SCAN
-    
+
+    # Ask for WhatsApp number first
+    number = input("📲 Enter the hacked WhatsApp number to restore: ")
+
     print("[*] Starting analysis...")
     results = scanner.scan(scan_type)
-    
+
     report = generate_report(results)
-    
-    if results.infectecd:
+
+    if results.infected:
         print(f"[!] SECURITY ALERT: {results.threats_found} threats detected!")
         print("[!] Recommended actions:")
         for action in report['summary']['recommended_actions']:
             print(f"- {action}")
     else:
         print("[✓] No threats detected. System appears clean.")
-    
+
     report_path = 'WhatsApp_Unhack_Report.json'
     with open(report_path, 'w') as f:
-number  = input("📲 Enter the hacked WhatsApp number to restore: ")
-
-
         json.dump(report, f, indent=2)
-    
-    print(f"\n[*] Analysis complete. Results saved to {report_path}")
 
-if __name__ == '__main__':
-    main()
+    print(f"\n[*] Analysis complete. Results saved to {report_path}")
